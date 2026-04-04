@@ -111,11 +111,8 @@ function ReserveModal({ seat, room, onClose, onDone }) {
   const [roll, setRoll] = useState('');
   const [loading, setLoading] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
-  const videoRef = useRef(React.useRef(null).current); // Using a more stable ref pattern for SSR safety
+  const videoRef = useRef(null);
   const readerRef = useRef(null);
-
-  // Correcting ref usage for inside a functional component
-  const internalVideoRef = React.useRef(null);
 
   useEffect(() => {
     if (isScanning) {
@@ -145,9 +142,10 @@ function ReserveModal({ seat, room, onClose, onDone }) {
       const videoDevices = await reader.listVideoInputDevices();
       const selectedDevice = videoDevices[0].deviceId;
 
-      reader.decodeFromVideoDevice(selectedDevice, internalVideoRef.current, (result) => {
+      reader.decodeFromVideoDevice(selectedDevice, videoRef.current, (result) => {
         if (result) {
           const text = result.getText();
+          console.log('[Scanner] Result:', text);
           if (text) {
             setRoll(text);
             setIsScanning(false);
@@ -197,7 +195,7 @@ function ReserveModal({ seat, room, onClose, onDone }) {
 
         {isScanning && (
           <div className="scanner-view fade-in">
-            <video ref={internalVideoRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <video ref={videoRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             <div className="scanner-laser" />
             <button
               onClick={() => setIsScanning(false)}

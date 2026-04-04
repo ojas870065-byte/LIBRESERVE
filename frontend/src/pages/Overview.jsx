@@ -51,6 +51,7 @@ function ReserveModal({ seat, room, onClose, onSuccess }) {
       reader.decodeFromVideoDevice(selectedDevice, videoRef.current, (result, err) => {
         if (result) {
           const text = result.getText();
+          console.log('[Scanner] Result:', text);
           if (text) {
             setStudentId(text);
             setIsScanning(false);
