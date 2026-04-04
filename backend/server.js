@@ -5,9 +5,9 @@ const cors = require('cors');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
 
-const authRoutes = require('./routes/auth');
-const roomRoutes = require('./routes/rooms');
-const seatRoutes = require('./routes/seats');
+const authRoutes = require('./routes/access');
+const roomRoutes = require('./routes/sections');
+const seatRoutes = require('./routes/units');
 
 const app = express();
 const httpServer = createServer(app);

@@ -2,8 +2,8 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { io } from 'socket.io-client';
 import toast from 'react-hot-toast';
 import API from '../api';
-import { useAuth } from '../context/AuthContext';
-import SeatMatrix from '../components/SeatMatrix';
+import { useAuth } from '../context/Security';
+import SeatMatrix from '../components/LayoutGrid';
 
 const SOCKET_URL = 'http://localhost:5000';
 

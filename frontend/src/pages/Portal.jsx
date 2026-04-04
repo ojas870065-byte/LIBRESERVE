@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/Security';
 import toast from 'react-hot-toast';
 
 export default function LoginPage() {

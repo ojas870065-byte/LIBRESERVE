@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const Seat = require('../models/Seat');
-const Room = require('../models/Room');
+const Seat = require('../models/Unit');
+const Room = require('../models/Section');
 const protect = require('../middleware/authMiddleware');
 
 // GET /api/seats/:roomNo  — Public: anyone can view seats

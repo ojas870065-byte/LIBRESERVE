@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const Room = require('../models/Room');
-const Seat = require('../models/Seat');
+const Room = require('../models/Section');
+const Seat = require('../models/Unit');
 const protect = require('../middleware/authMiddleware');
 
 const makeSeatId = (roomNo, row, col) => `${roomNo}${row}${col}`;
