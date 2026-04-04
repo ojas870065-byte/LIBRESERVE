@@ -77,7 +77,7 @@ function ReserveModal({ seat, room, onClose, onSuccess }) {
     e.preventDefault();
     const val = studentId.trim().toLowerCase();
     if (!val) return toast.error('Enter a student roll number.');
-    if (!/^[a-z0-9]+$/.test(val)) return toast.error('Roll number: letters and digits only (e.g. 25bec100)');
+    if (!/^[0-9]{2}[a-z]{3}[0-9]{3}$/i.test(val)) return toast.error('Format: 25bec100 (2 digits + 3 letters + 3 digits)');
 
     setLoading(true);
     try {

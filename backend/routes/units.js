@@ -19,8 +19,12 @@ router.post('/reserve', protect, async (req, res) => {
   try {
     const { seatId, studentId } = req.body;
 
-    if (!studentId || !studentId.trim()) {
+    const roll = studentId.trim().toLowerCase();
+    if (!roll) {
       return res.status(400).json({ error: 'Student roll number is required.' });
+    }
+    if (!/^[0-9]{2}[a-z]{3}[0-9]{3}$/i.test(roll)) {
+      return res.status(400).json({ error: 'Invalid format! Must be like 25bec100 (2 digits + 3 letters + 3 digits)' });
     }
 
     const seat = await Seat.findOne({ seatId });

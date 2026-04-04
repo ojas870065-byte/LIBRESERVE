@@ -171,6 +171,9 @@ function ReserveModal({ seat, room, onClose, onDone }) {
     e.preventDefault();
     const v = roll.trim().toLowerCase();
     if (!v) return toast.error('Please enter a roll number.');
+    if (!/^[0-9]{2}[a-z]{3}[0-9]{3}$/i.test(v)) {
+      return toast.error('Format: 25bec100 (2 digits + 3 letters + 3 digits)');
+    }
     setLoading(true);
     try {
       const res = await API.post('/seats/reserve', { seatId: seat.seatId, studentId: v });
