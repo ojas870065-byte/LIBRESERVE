@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import API from '../api';
 import { useAuth } from '../context/Security';
 import SeatMatrix from '../components/LayoutGrid';
+import { BrowserMultiFormatReader, BarcodeFormat, DecodeHintType } from '@zxing/library';
 
 const SOCKET_URL = 'http://localhost:5000';
 
@@ -11,9 +12,65 @@ const SOCKET_URL = 'http://localhost:5000';
 function ReserveModal({ seat, room, onClose, onSuccess }) {
   const [studentId, setStudentId] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isScanning, setIsScanning] = useState(false);
   const inputRef = useRef(null);
+  const videoRef = useRef(null);
+  const readerRef = useRef(null);
 
   useEffect(() => { inputRef.current?.focus(); }, []);
+
+  // UseEffect to start/stop scanner based on isScanning state
+  useEffect(() => {
+    if (isScanning) {
+      startScanner();
+    } else {
+      stopScanner();
+    }
+    return () => stopScanner();
+  }, [isScanning]);
+
+  const startScanner = async () => {
+    try {
+      const hints = new Map();
+      const formats = [
+        BarcodeFormat.CODE_128,
+        BarcodeFormat.CODE_39,
+        BarcodeFormat.EAN_13,
+        BarcodeFormat.ITF,
+        BarcodeFormat.QR_CODE
+      ];
+      hints.set(DecodeHintType.POSSIBLE_FORMATS, formats);
+      hints.set(DecodeHintType.TRY_HARDER, true);
+
+      const reader = new BrowserMultiFormatReader(hints);
+      readerRef.current = reader;
+
+      const videoDevices = await reader.listVideoInputDevices();
+      const selectedDevice = videoDevices[0].deviceId;
+
+      reader.decodeFromVideoDevice(selectedDevice, videoRef.current, (result, err) => {
+        if (result) {
+          const text = result.getText();
+          if (text) {
+            setStudentId(text);
+            setIsScanning(false);
+            toast.success('ID Decoded: ' + text);
+          }
+        }
+      });
+    } catch (err) {
+      console.error(err);
+      toast.error('Could not start camera. Check permissions.');
+      setIsScanning(false);
+    }
+  };
+
+  const stopScanner = () => {
+    if (readerRef.current) {
+      readerRef.current.reset();
+      readerRef.current = null;
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -41,31 +98,42 @@ function ReserveModal({ seat, room, onClose, onSuccess }) {
         <h2>Reserve Seat {seat.seatId}</h2>
         <p className="modal-subtitle">
           Room {room.roomNo} · Row {seat.row} · Column {seat.col}
-          {seat.hasChargingPoint && ' · ⚡ Charging Available'}
         </p>
 
-        <div className="seat-info-grid">
-          <div className="seat-info-item">
-            <label>Seat ID</label>
-            <span>{seat.seatId}</span>
+        {isScanning && (
+          <div className="scanner-view fade-in">
+            <video ref={videoRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <div className="scanner-laser" />
+            <button
+              onClick={() => setIsScanning(false)}
+              style={{
+                position: 'absolute', bottom: 12, right: 12, zIndex: 20,
+                background: 'rgba(0,0,0,0.6)', color: 'white', border: 'none',
+                padding: '6px 12px', borderRadius: 6, cursor: 'pointer', fontSize: 12
+              }}
+            >
+              ✕ Stop Scan
+            </button>
           </div>
-          <div className="seat-info-item">
-            <label>Room</label>
-            <span>{room.name}</span>
-          </div>
-          <div className="seat-info-item">
-            <label>Position</label>
-            <span>R{seat.row} C{seat.col}</span>
-          </div>
-          <div className="seat-info-item">
-            <label>Charging</label>
-            <span>{seat.hasChargingPoint ? '⚡ Yes' : '✕ No'}</span>
-          </div>
-        </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="input-group">
-            <label className="input-label">Student Roll Number</label>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+              <label className="input-label" style={{ marginBottom: 0 }}>Student Roll Number</label>
+              {!isScanning && (
+                <button
+                  type="button"
+                  onClick={() => setIsScanning(true)}
+                  style={{
+                    background: 'none', border: 'none', color: 'var(--blue)',
+                    fontSize: 12, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4
+                  }}
+                >
+                  📷 Scan ID Card
+                </button>
+              )}
+            </div>
             <input
               ref={inputRef}
               type="text"
