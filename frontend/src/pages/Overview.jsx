@@ -295,7 +295,9 @@ export default function Dashboard() {
       {/* ── Sidebar ── */}
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <div className="logo-icon">📚</div>
+          <div className="logo-icon">
+            <img src="/favicon.svg" alt="logo" style={{ width: '32px', height: '32px' }} />
+          </div>
           <h1>LibReserve</h1>
           <p>Library Management System</p>
         </div>
@@ -313,7 +315,9 @@ export default function Dashboard() {
               className={`room-nav-item ${activeRoom?.roomNo === r.roomNo ? 'active' : ''}`}
               onClick={() => setActiveRoom(r)}
             >
-              <div className="room-nav-icon">🏛</div>
+              <div className="room-nav-icon">
+                <img src="/favicon.svg" alt="room" style={{ width: '18px', height: '18px', filter: 'grayscale(1) opacity(0.7)' }} />
+              </div>
               <div className="room-nav-info">
                 <strong>Room {r.roomNo} — {r.name}</strong>
                 <span>

@@ -514,7 +514,9 @@ export default function App() {
       {/* ── Navbar ── */}
       <nav className="navbar">
         <div className="navbar-brand" onClick={() => setCurrentRoom(null)} style={{ cursor: 'pointer' }}>
-          <div className="brand-icon">📚</div>
+          <div className="brand-icon">
+            <img src="/favicon.svg" alt="logo" style={{ width: '28px', height: '28px', display: 'block' }} />
+          </div>
           <span className="brand-name">Lib<span>Reserve</span></span>
         </div>
 

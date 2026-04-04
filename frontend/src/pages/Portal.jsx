@@ -29,7 +29,9 @@ export default function LoginPage() {
       <div className="login-bg-glow" />
       <div className="login-card fade-in">
         <div className="login-logo">
-          <div className="login-logo-icon">📚</div>
+          <div className="login-logo-icon">
+            <img src="/favicon.svg" alt="logo" style={{ width: '40px', height: '40px' }} />
+          </div>
           <div className="login-logo-text">
             <h1>LibReserve</h1>
             <p>Library Seat Management System</p>
